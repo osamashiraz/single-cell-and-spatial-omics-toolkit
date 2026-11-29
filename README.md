@@ -1,0 +1,37 @@
+# Spatial Omics Toolkit
+
+Open tools for single-cell and spatial omics: finding gene programs on the GPU, putting H&E and IF images onto the cells of a
+Xenium run, and cutting regions out of whole slides for figures. Each tool lives in its own repository, is MIT licensed and is
+tested on public data.
+
+**Web page:** https://osamashiraz.github.io/spatial-omics-toolkit/
+
+| Tool | What it does | Install |
+|:--|:--|:--|
+| **[cnmfgpu](https://github.com/osamashiraz/cnmfgpu)** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24639129.svg)](https://doi.org/10.5281/zenodo.24639129) | Consensus NMF (cNMF) with the NMF restarts run as one batch on the GPU (CUDA, Apple silicon or CPU); outputs match original cNMF. Adds checks for programs shared across samples or private to one. | `pip install git+https://github.com/osamashiraz/cnmfgpu.git` |
+| **[histology_align](https://github.com/osamashiraz/histology_align)** | Aligns H&E and IF images (same or neighbouring section) to the DAPI image of a 10x Xenium run, with a QC grade per fit; transforms for Xenium Explorer and QuPath. | `pip install git+https://github.com/osamashiraz/histology_align.git` |
+| **[qupath-roi-exporter](https://github.com/osamashiraz/qupath-roi-exporter)** | Command-line QuPath tool that exports annotated ROIs from whole-slide H&E or stained OME-TIFFs at chosen magnifications, with outlines and scale bars, for figures. | `git clone` + QuPath ≥ 0.5 |
+
+## Where they fit
+
+```
+Xenium run + H&E / IF slides ──► histology_align ──► qupath-roi-exporter ──► figure panels
+                                 (stains into the     (regions at chosen
+                                  DAPI pixel grid)     magnifications)
+
+cells × genes counts ──────────► cnmfgpu ──► gene programs, shared vs private across samples
+```
+
+## Principles
+
+- **Public data, rerunnable.** Every number and figure in the repositories comes from public datasets.
+- **Checked against a reference.** Original cNMF; 10x's published alignments; QuPath's own export.
+- **Runs on a laptop.** Apple silicon, CPU or one GPU; CLI and Python entry points for batch runs.
+
+## Citing
+
+Please cite the tool you use; each repository has a `CITATION.cff` (GitHub's "Cite this repository" button) and a Zenodo DOI.
+
+---
+
+Osama Shiraz Shah · [portfolio](https://osamashiraz.github.io/) · MIT licence

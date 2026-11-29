@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Omics Toolkit</title>
+<meta name="description" content="Open tools for single-cell and spatial omics: GPU gene programs, H&amp;E and IF alignment to Xenium, and ROI export for figures.">
+<meta property="og:title" content="Spatial Omics Toolkit">
+<meta property="og:description" content="Open tools for single-cell and spatial omics: GPU gene programs, H&amp;E and IF alignment to Xenium, and ROI export for figures.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osamashiraz.github.io/spatial-omics-toolkit/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181d'/%3E%3Cpath d='M9 7h14M9 16h14M9 25h14' stroke='%23c9ccd1' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='16' r='4' fill='%232f6db5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbfa; --bg2:#f3f4f5; --card:#ffffff; --ink:#16181d; --muted:#5c616b; --rule:#e3e5e8;
+  --g1:#6b7079; --g2:#c9ccd1; --acc:#2f6db5; --link:#2f6db5; --code:#f3f4f5;
+  --serif:'Newsreader',Georgia,serif; --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1114; --bg2:#14171b; --card:#171a1f; --ink:#e8e9ec; --muted:#a0a5ad; --rule:#272b32;
+    --g1:#9198a1; --g2:#3d444d; --acc:#6ea4e6; --link:#8bb8ee; --code:#1d2127; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1114; --bg2:#14171b; --card:#171a1f; --ink:#e8e9ec; --muted:#a0a5ad; --rule:#272b32;
+  --g1:#9198a1; --g2:#3d444d; --acc:#6ea4e6; --link:#8bb8ee; --code:#1d2127; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,3.4vw,34px)}
+.eyebrow{font:500 12.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+code,pre{font-family:var(--mono);font-size:13.5px}
+pre{background:var(--code);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0;overflow-x:auto;line-height:1.5}
+
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font:600 15px var(--sans);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:14.5px}
+.nav a.l:hover{color:var(--ink)}
+@media (max-width:700px){.nav a.l.opt{display:none}}
+.tbtn{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none}
+.tbtn svg{width:17px;height:17px}
+
+.hero{padding:64px 0 28px}
+.hero h1{font-size:clamp(38px,5.4vw,60px);margin:14px 0 16px}
+.hero p{max-width:42em;color:var(--muted);font-size:18px;margin:0}
+
+/* flow */
+.flow{margin:36px 0 8px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.step{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.step .t{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.step b{display:block;font-size:15.5px;margin:4px 0 2px}
+.step span{font-size:14px;color:var(--muted)}
+.step.tool{border-left:3px solid var(--acc)}
+.arrow{display:grid;place-items:center;color:var(--g1)}
+.arrow svg{width:22px;height:22px}
+.flow2{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;margin-top:12px}
+.flow2 .gap{grid-column:span 1}
+@media (max-width:820px){
+  .flow,.flow2{grid-template-columns:1fr}
+  .arrow svg{transform:rotate(90deg)}
+  .flow2 .gap{display:none}
+}
+
+/* tools */
+section{padding:48px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.sh{margin-bottom:24px}
+.sh h2{margin-top:8px}
+.tool-card{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:26px;margin-bottom:22px}
+.tool-card:last-child{margin-bottom:0}
+@media (max-width:860px){.tool-card{grid-template-columns:1fr;padding:20px}}
+.tool-card .k{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tool-card h3{font-size:28px;margin:6px 0 10px;font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+.tool-card p{margin:0 0 12px}
+.tool-card ul{margin:0 0 14px;padding-left:18px}
+.tool-card li{margin:3px 0}
+.tool-card .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:15px}
+.tool-card .links a{font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.tags span{font:500 12px var(--mono);border:1px solid var(--rule);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.fig{margin:0;align-self:start}
+.fig img,.fig svg.schem{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule);background:#fff}
+.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.notes{grid-template-columns:1fr}}
+.note{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.note h3{font-size:19px;margin-bottom:6px}
+.note p{margin:0;font-size:15px;color:var(--muted)}
+
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">Spatial Omics Toolkit <span>· Osama Shiraz Shah</span></a>
+    <a class="l opt" href="#tools">Tools</a>
+    <a class="l opt" href="#principles">Principles</a>
+    <a class="l" href="https://osamashiraz.github.io/">Portfolio</a>
+    <button class="tbtn" id="theme" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Single-cell &amp; spatial omics · open source · MIT</div>
+    <h1>Spatial Omics Toolkit</h1>
+    <p>Open tools I built for my own single-cell and spatial analyses: finding gene programs on the GPU, putting H&amp;E and IF images onto the cells of a Xenium run, and cutting clean regions out of whole slides for figures. Each one is tested on public data.</p>
+
+    <div class="flow" aria-label="Where the image tools fit">
+      <div class="step"><div class="t">Input</div><b>Xenium run + stained slides</b><span>DAPI image, transcripts; H&amp;E or IF of the same or a neighbouring section</span></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></div>
+      <div class="step tool"><div class="t">Align</div><b>histology_align</b><span>Stains into the DAPI pixel grid, with a QC grade per fit</span></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></div>
+      <div class="step tool"><div class="t">Show</div><b>qupath-roi-exporter</b><span>Annotated regions at chosen magnifications, with scale bars</span></div>
+    </div>
+    <div class="flow2" aria-label="Where cnmfgpu fits">
+      <div class="step"><div class="t">Input</div><b>Cells × genes counts</b><span>scRNA-seq, snRNA-seq or segmented spatial cells</span></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></div>
+      <div class="step tool"><div class="t">Find programs</div><b>cnmfgpu</b><span>Consensus NMF on the GPU; shared and private programs across samples</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="tools" class="alt">
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow">Tools</div>
+      <h2>Three tools, one per job.</h2>
+    </div>
+
+    <article class="tool-card">
+      <div>
+        <div class="k">Gene programs · Python</div>
+        <h3>cnmfgpu</h3>
+        <div class="tags"><span>cNMF</span><span>PyTorch</span><span>CUDA · Apple MPS · CPU</span><span>scRNA-seq</span><span>spatial</span></div>
+        <p>Consensus NMF (cNMF; Kotliar et al., <i>eLife</i> 2019) with the many NMF restarts run as one batch on the GPU. Everything apart from the factorisation is cNMF's own code, so the outputs are ordinary cNMF outputs and agree with the original.</p>
+        <ul>
+          <li>On a public 63,000-cell mouse brain section, one k took 2.1 min on a laptop GPU against 21 min with cNMF on 8 processes</li>
+          <li>Checks after the fit: which programs are shared across samples, which are private to one, and which private ones look like a genomic change</li>
+          <li>Benchmarked against cNMF and standard clustering on public datasets</li>
+        </ul>
+        <pre>pip install git+https://github.com/osamashiraz/cnmfgpu.git</pre>
+        <div class="links"><a href="https://github.com/osamashiraz/cnmfgpu">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.24639129">Zenodo DOI</a></div>
+      </div>
+      <figure class="fig">
+        <img src="https://raw.githubusercontent.com/osamashiraz/cnmfgpu/main/docs/img/overview.png" alt="cnmfgpu overview: counts, batched NMF restarts on the GPU, cNMF consensus, programs and usage, then shared, private and genomic checks across samples." loading="lazy">
+        <figcaption>The method in one picture. From the cnmfgpu repository.</figcaption>
+      </figure>
+    </article>
+
+    <article class="tool-card">
+      <div>
+        <div class="k">Image alignment · Python</div>
+        <h3>histology_align</h3>
+        <div class="tags"><span>Xenium</span><span>H&amp;E</span><span>IF</span><span>OME-TIFF</span><span>QuPath</span><span>no GPU</span></div>
+        <p>Puts H&amp;E and IF images into the pixel grid of a Xenium run's DAPI image, so what you see or draw on the stain lands on the measured cells. Works for stains of the same section after the run and of a neighbouring section.</p>
+        <ul>
+          <li>Same-section H&amp;E agrees with 10x's published alignment to 0.26–0.74 µm (median) on four public sections</li>
+          <li>Every fit gets a QC grade (PASS / CHECK / FAIL) and a QC picture</li>
+          <li>Transforms written for Xenium Explorer and QuPath, with one QuPath project per sample to check each fit by eye</li>
+        </ul>
+        <pre>pip install git+https://github.com/osamashiraz/histology_align.git
+histology-align demo demo_out</pre>
+        <div class="links"><a href="https://github.com/osamashiraz/histology_align">Code on GitHub</a><a href="https://github.com/osamashiraz/histology_align#case-studies-public-data">Case studies</a></div>
+      </div>
+      <figure class="fig">
+        <img src="https://raw.githubusercontent.com/osamashiraz/histology_align/main/docs/img/graphical_abstract_breast_simple.png" alt="Xenium DAPI, the H&amp;E of the same section and the H&amp;E of a neighbouring section, all put into one pixel grid, on public 10x human breast cancer data." loading="lazy">
+        <figcaption>Public 10x human breast cancer data. From the histology_align repository.</figcaption>
+      </figure>
+    </article>
+
+    <article class="tool-card">
+      <div>
+        <div class="k">Figures · Groovy + Bash</div>
+        <h3>qupath-roi-exporter</h3>
+        <div class="tags"><span>QuPath</span><span>whole-slide images</span><span>GeoJSON</span><span>OME-TIFF</span></div>
+        <p>A command-line QuPath tool for publication figures. Give it a whole-slide H&amp;E or stained OME-TIFF and a GeoJSON of annotations, and it exports a crop around each region at every magnification you ask for.</p>
+        <ul>
+          <li>Any set of magnifications, e.g. 10x, 20x, 40x, computed from the image's pixel size</li>
+          <li>Optional ROI outlines and scale bars; optional fixed-radius circles around each annotation</li>
+          <li>Runs QuPath headless, so it loops over many slides from a shell script</li>
+        </ul>
+        <pre>./bin/run_export.sh slide.ome.tiff slide.geojson out/</pre>
+        <div class="links"><a href="https://github.com/osamashiraz/qupath-roi-exporter">Code on GitHub</a></div>
+      </div>
+      <figure class="fig">
+        <svg class="schem" viewBox="0 0 480 300" role="img" aria-label="Schematic: a whole slide with two annotated regions, each exported at three magnifications with a scale bar.">
+          <rect x="0" y="0" width="480" height="300" fill="#ffffff"/>
+          <rect x="22" y="40" width="170" height="220" rx="10" fill="#f3f4f5" stroke="#c9ccd1"/>
+          <path d="M48 90c30-30 90-20 110 10s10 80-30 100-80 10-90-30 0-60 10-80z" fill="#e8e1ec" stroke="#c9ccd1"/>
+          <path d="M70 180c20-10 60-5 70 15s-10 40-40 40-45-35-30-55z" fill="#e8e1ec" stroke="#c9ccd1"/>
+          <circle cx="98" cy="120" r="20" fill="none" stroke="#2f6db5" stroke-width="2.2"/>
+          <circle cx="108" cy="205" r="14" fill="none" stroke="#6b7079" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="107" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c616b">whole slide + GeoJSON</text>
+          <path d="M124 120 L240 82 M124 120 L240 150 M124 120 L240 218" stroke="#c9ccd1" stroke-width="1.2" fill="none"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c616b">
+            <rect x="244" y="52" width="86" height="60" rx="6" fill="#f3f4f5" stroke="#c9ccd1"/>
+            <circle cx="287" cy="82" r="12" fill="none" stroke="#2f6db5" stroke-width="1.8"/>
+            <path d="M254 104h20" stroke="#16181d" stroke-width="2"/>
+            <text x="340" y="86">10x</text>
+            <rect x="244" y="120" width="86" height="60" rx="6" fill="#f3f4f5" stroke="#c9ccd1"/>
+            <circle cx="287" cy="150" r="22" fill="none" stroke="#2f6db5" stroke-width="1.8"/>
+            <path d="M254 172h20" stroke="#16181d" stroke-width="2"/>
+            <text x="340" y="154">20x</text>
+            <rect x="244" y="188" width="86" height="60" rx="6" fill="#f3f4f5" stroke="#c9ccd1"/>
+            <circle cx="287" cy="218" r="40" fill="none" stroke="#2f6db5" stroke-width="1.8"/>
+            <rect x="244" y="188" width="86" height="60" rx="6" fill="none" stroke="#c9ccd1"/>
+            <path d="M254 240h20" stroke="#16181d" stroke-width="2"/>
+            <text x="340" y="222">40x</text>
+          </g>
+          <text x="287" y="276" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c616b">crops per ROI, with scale bars</text>
+        </svg>
+        <figcaption>Schematic drawing; it shows no data.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow">Principles</div>
+      <h2>How these tools are built.</h2>
+    </div>
+    <div class="notes">
+      <div class="note"><h3>Public data, rerunnable</h3><p>Every number and figure in the repositories comes from public datasets and can be rerun from the code.</p></div>
+      <div class="note"><h3>Checked against a reference</h3><p>Each tool is compared with what people already use: original cNMF, 10x's published alignments, QuPath's own export.</p></div>
+      <div class="note"><h3>Runs on a laptop</h3><p>Apple silicon, CPU or a single GPU. No cluster needed to try them; CLI and Python entry points for batch runs.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Osama Shiraz Shah · MIT licensed</span>
+    <span><a href="https://osamashiraz.github.io/">Portfolio</a> · <a href="https://github.com/osamashiraz">GitHub</a> · <a href="https://github.com/osamashiraz/spatial-omics-toolkit">This page's source</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('theme');
+  b.addEventListener('click',function(){
+    var r=document.documentElement, cur=r.getAttribute('data-theme');
+    var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next=dark?'light':'dark'; r.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
