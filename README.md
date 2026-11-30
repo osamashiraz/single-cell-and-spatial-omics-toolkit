@@ -1,10 +1,10 @@
-# Spatial Omics Toolkit
+# Single-cell and Spatial Omics Toolkit
 
 Open tools for single-cell and spatial omics: finding gene programs on the GPU, putting H&E and IF images onto the cells of a
 Xenium run, and cutting regions out of whole slides for figures. Each tool lives in its own repository, is MIT licensed and is
 tested on public data.
 
-**Web page:** https://osamashiraz.github.io/spatial-omics-toolkit/
+**Web page:** https://osamashiraz.github.io/single-cell-and-spatial-omics-toolkit/
 
 | Tool | What it does | Install |
 |:--|:--|:--|
