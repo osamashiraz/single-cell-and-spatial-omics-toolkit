@@ -197,14 +197,14 @@ histology-align demo demo_out</pre>
         <div class="k">Figures · Groovy + Bash</div>
         <h3>qupath-roi-exporter</h3>
         <div class="tags"><span>QuPath</span><span>whole-slide images</span><span>GeoJSON</span><span>OME-TIFF</span></div>
-        <p>A command-line QuPath tool for publication figures. Give it a whole-slide H&amp;E or stained OME-TIFF and a GeoJSON of annotations, and it exports a crop around each region at every magnification you ask for.</p>
+        <p>A command-line QuPath tool for publication figures. Give it a whole-slide H&amp;E OME-TIFF and a GeoJSON of annotations, and it exports a crop around each region at every magnification you ask for.</p>
         <ul>
           <li>Any set of magnifications, e.g. 10x, 20x, 40x, computed from the image's pixel size</li>
           <li>Optional ROI outlines and scale bars; optional fixed-radius circles around each annotation</li>
-          <li>Runs QuPath headless, so it loops over many slides from a shell script</li>
+          <li>Runs QuPath headless and writes a manifest of each crop&rsquo;s pixel size and field of view, for figure legends</li>
         </ul>
         <pre>./bin/run_export.sh slide.ome.tiff slide.geojson out/</pre>
-        <div class="links"><a href="https://github.com/osamashiraz/qupath-roi-exporter">Code on GitHub</a></div>
+        <div class="links"><a href="https://github.com/osamashiraz/qupath-roi-exporter">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.24663570">Zenodo DOI</a></div>
       </div>
       <figure class="fig">
         <svg class="schem" viewBox="0 0 480 300" role="img" aria-label="Schematic: a whole slide with two annotated regions, each exported at three magnifications with a scale bar.">
