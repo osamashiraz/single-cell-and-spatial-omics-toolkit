@@ -25,7 +25,7 @@ cells × genes counts ──────────► cnmfgpu ──► gene p
 ## Principles
 
 - **Public data, rerunnable.** Every number and figure in the repositories comes from public datasets.
-- **Checked against a reference.** Original cNMF; 10x's published alignments; QuPath's own export.
+- **Checked against a reference.** cnmfgpu against original cNMF; histology_align against the alignments 10x published. qupath-roi-exporter records every crop's pixel size, field of view and settings in a manifest.
 - **Runs on a laptop.** Apple silicon, CPU or one GPU; CLI and Python entry points for batch runs.
 
 ## Citing
