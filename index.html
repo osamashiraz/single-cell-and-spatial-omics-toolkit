@@ -127,7 +127,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   <div class="wrap">
     <div class="eyebrow">Single-cell &amp; spatial omics · open source · MIT</div>
     <h1>Spatial Omics Toolkit</h1>
-    <p>Open tools I built for my own single-cell and spatial analyses: finding gene programs on the GPU, putting H&amp;E and IF images onto the cells of a Xenium run, and cutting clean regions out of whole slides for figures. Each one is tested on public data.</p>
+    <p>Open tools I built for my own single-cell and spatial analyses: finding gene programs on the GPU, putting H&amp;E and IF images onto the cells of a Xenium run, and cutting regions out of whole slides for figures. Each one is tested on public data.</p>
 
     <div class="flow" aria-label="Where the image tools fit">
       <div class="step"><div class="t">Input</div><b>Xenium run + stained slides</b><span>DAPI image, transcripts; H&amp;E or IF of the same or a neighbouring section</span></div>
@@ -197,7 +197,7 @@ histology-align demo demo_out</pre>
         <div class="k">Figures · Groovy + Bash</div>
         <h3>qupath-roi-exporter</h3>
         <div class="tags"><span>QuPath</span><span>whole-slide images</span><span>GeoJSON</span><span>OME-TIFF</span></div>
-        <p>A command-line QuPath tool for publication figures. Give it a whole-slide H&amp;E OME-TIFF and a GeoJSON of annotations, and it exports a crop around each region at every magnification you ask for.</p>
+        <p>A command-line QuPath tool for publication figures. Give it a whole-slide OME-TIFF (H&amp;E, other stains or IF; tested on H&amp;E) and a GeoJSON of annotations, and it exports a crop around each region at every magnification you ask for.</p>
         <ul>
           <li>Any set of magnifications, e.g. 10x, 20x, 40x, computed from the image's pixel size</li>
           <li>Optional ROI outlines and scale bars; optional fixed-radius circles around each annotation</li>
